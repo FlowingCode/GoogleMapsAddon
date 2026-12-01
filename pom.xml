@@ -537,6 +537,7 @@
 				<maven.compiler.target>17</maven.compiler.target>
 				<vaadin.version>24.2.6</vaadin.version>
 				<jetty.version>11.0.12</jetty.version>
+				<flowingcode.commons.demo.version>5.5.0</flowingcode.commons.demo.version>
 			</properties>
 			<repositories>
 				<repository>
