@@ -7,6 +7,7 @@
     <version>2.7.2-SNAPSHOT</version>
     <name>Google Maps Addon</name>
     <description>Integration of google-map for Vaadin platform</description>
+    <url>https://www.flowingcode.com/en/open-source/</url>
 
     <properties>
         <vaadin.version>14.11.11</vaadin.version>
@@ -191,7 +192,10 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-release-plugin</artifactId>
-					<version>2.5.3</version>
+					<version>3.0.1</version>
+					<configuration>
+						<releaseProfiles>release</releaseProfiles>
+					</configuration>
 				</plugin>
 				<plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -653,6 +657,46 @@
 			</build>
 		</profile>
 
+        <profile>
+            <id>gpg</id>
+            <activation>
+                <property>
+                    <name>env.MAVEN_GPG_PASSPHRASE</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.7</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.8.0</version>
+                        <extensions>true</extensions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 
 </project>
